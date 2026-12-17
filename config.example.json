@@ -1,0 +1,80 @@
+{
+  "services": [
+    {
+      "name": "webui_sample",
+      "listen_host": "127.0.0.1",
+      "listen_port": 7861,
+      "target_host": "127.0.0.1",
+      "target_port": 17861,
+      "command": "C:\\path\\to\\webui\\start_webui.bat",
+      "cwd": "C:\\path\\to\\webui",
+      "idle_timeout": 300,
+      "startup_timeout": 60
+    },
+    {
+      "name": "comfyui",
+      "listen_host": "127.0.0.1",
+      "listen_port": 8188,
+      "target_host": "127.0.0.1",
+      "target_port": 18188,
+      "command": "C:\\path\\to\\ComfyUI\\start_comfyui_lazy.bat",
+      "cwd": "C:\\path\\to\\ComfyUI",
+      "idle_timeout": 1800,
+      "startup_timeout": 180
+    }
+  ],
+  "governor": {
+    "admin_hosts": [
+      "127.0.0.1"
+    ],
+    "admin_port": 7860,
+    "external_services": [
+      {
+        "name": "basalt",
+        "priority": "interactive",
+        "health_url": "http://127.0.0.1:8089/health",
+        "status_url": "http://127.0.0.1:8089/v1/status",
+        "unload_url": "http://127.0.0.1:8089/unload",
+        "warm_idle_timeout": 300
+      }
+    ],
+    "auto_acquire": {
+      "enabled": true,
+      "poll_seconds": 2.0,
+      "cooldown_seconds": 30.0,
+      "services": [
+        "basalt"
+      ]
+    },
+    "evict_suppress_seconds": 300.0,
+    "comfy_soft_evict": true,
+    "basalt_proxy": {
+      "enabled": true,
+      "listen_host": "127.0.0.1",
+      "listen_port": 18089,
+      "target_host": "127.0.0.1",
+      "target_port": 8089,
+      "busy_wait_seconds": 180.0
+    },
+    "comfy_demand": {
+      "busy_wait_seconds": 75.0,
+      "quiet_grace_seconds": 5.0,
+      "poll_seconds": 1.0
+    },
+    "fizgig_pause": {
+      "enabled": false,
+      "pause_for": [
+        "comfyui",
+        "basalt"
+      ],
+      "poll_seconds": 2.0,
+      "resume_clear_seconds": 30.0,
+      "game_detect_seconds": 15.0,
+      "game_processes": [],
+      "game_exclude_processes": [],
+      "fullscreen_detect": true,
+      "steam_detect": true,
+      "comfy_evict_idle_seconds": 30.0
+    }
+  }
+}

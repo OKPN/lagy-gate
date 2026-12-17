@@ -1,0 +1,21 @@
+# Python / Virtualenv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Personal configuration & runtime state
+config.json
+fizgig_pause_reasons.json
+fizgig_pause_state.json
+
+# Logs
+*.log
+
+# Backups & temporary files
+*.bak-*
+*_tmp.ps1
+test.vbs
+test_run.vbs
+vbs_test.txt
+vbs_run_result.txt
